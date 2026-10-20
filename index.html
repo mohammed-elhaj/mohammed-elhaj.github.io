@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Elhaj — AI Engineer</title>
+<meta name="description" content="Mohammed Elhaj builds AI agents that take action: real-time Arabic voice agents, RAG systems and evals, shipped to production.">
+<meta property="og:title" content="Mohammed Elhaj — AI Engineer">
+<meta property="og:description" content="AI agents that listen, look things up and get things done. Arabic-first, shipped to production.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/mohammed.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Mohammed Elhaj, back to top">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    Mohammed Elhaj
+  </a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="hello">AI Engineer in Omdurman, Sudan. Open to roles in Saudi Arabia and remote.</p>
+    <h1>I build AI agents that listen, look things up and get things done.</h1>
+    <p class="lede">For the past two years I've built and led real-time Arabic voice agents, plus the RAG systems and evals behind them. My agents answer customers' calls, act through your APIs, and get measured before and after they ship.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:mohamedelhaj2000@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/mohammed-elhaj">See my GitHub</a>
+      <a class="btn ghost" href="https://linkedin.com/in/mohammedelhaj">LinkedIn</a>
+    </div>
+  </div>
+
+  <figure class="call" aria-labelledby="call-cap">
+    <div class="call-head">
+      <span class="live" aria-hidden="true"></span>
+      <span>Support line</span>
+      <span class="timer" aria-hidden="true">00:00</span>
+    </div>
+    <ol class="transcript" id="transcript">
+      <li class="turn caller" data-t="1">
+        <span class="who">Caller</span>
+        <p dir="rtl" lang="ar">السلام عليكم، أبي أعرف وين وصل طلبي؟</p>
+        <small>Hi, I want to know where my order is.</small>
+      </li>
+      <li class="turn agent" data-t="2">
+        <span class="who">Agent</span>
+        <p dir="rtl" lang="ar">وعليكم السلام! عطني رقم الطلب لو سمحت.</p>
+        <small>Hello! Could you give me the order number?</small>
+      </li>
+      <li class="turn caller" data-t="3">
+        <span class="who">Caller</span>
+        <p dir="rtl" lang="ar">٤٨٢١٣</p>
+      </li>
+      <li class="turn agent" data-t="4">
+        <span class="who">Agent</span>
+        <p dir="rtl" lang="ar">أربعة، ثمانية، اثنين، واحد، ثلاثة. صح؟</p>
+        <small>Reads the number back before using it.</small>
+      </li>
+      <li class="turn tool" data-t="5">
+        <span class="who">Tool call</span>
+        <code>get_order_status(order_id="48213")</code>
+        <code class="result">→ out_for_delivery, eta 18:00</code>
+      </li>
+      <li class="turn agent" data-t="6">
+        <span class="who">Agent</span>
+        <p dir="rtl" lang="ar">طلبك طلع مع المندوب ويوصلك اليوم الساعة ٦ المساء.</p>
+        <small>Your order is out for delivery and arrives today at 6 pm.</small>
+      </li>
+      <li class="turn note" data-t="7">
+        <span class="who">After the call</span>
+        <span>Resolved. Sentiment positive. Transcript, recording and latency saved.</span>
+      </li>
+    </ol>
+    <figcaption id="call-cap">
+      <span>An illustrative call, built the way my production agents work.</span>
+      <button type="button" class="replay" id="replay">Replay call</button>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- PROOF -->
+<section class="proof" aria-label="Results">
+  <p><strong>~2.05 s → ~1.2 s</strong> p50 voice-agent latency we measured in testing after a model-setting change</p>
+  <p><strong>0.82 vs 0.60 F1</strong> my vision-LLM invoice extractor against Google Document AI, on 42 human-labelled invoices</p>
+  <p><strong>+54.5% nDCG@10</strong> over BM25 on Arabic retrieval in my thesis, across 2.06M passages</p>
+  <p><strong>5 engineers</strong> mentored while leading voice platforms at two companies</p>
+</section>
+
+<!-- WORK -->
+<section id="work" class="work">
+  <h2>Selected work</h2>
+  <p class="section-lede">Most of my production work is for employers and clients, so their code stays private. I describe it here at the level I'm allowed to, and link the public repos.</p>
+
+  <article class="case feature">
+    <div class="case-meta">
+      <h3>Agentic voice platform</h3>
+      <p class="where">Sofof Tech, Saudi Arabia (remote) · 2025–2026 · voice lead</p>
+    </div>
+    <div class="case-body">
+      <p>A multi-tenant AI agent platform needed a real-time voice agent next to its chat agent. Each company had to configure its own agent (persona, prompt, language, voice, tools, knowledge base) without code changes.</p>
+      <ul>
+        <li>Owned the LiveKit voice agent and its dispatch API: config-driven per tenant, with no hard-coded company logic.</li>
+        <li>Built multi-provider fallback chains for STT, LLM and TTS, plus Gemini Live as a speech-to-speech option.</li>
+        <li>Connected Saudi phone numbers over SIP, and built dynamic API tools that let the agent act during calls.</li>
+        <li>Built post-call analytics (topics, sentiment, CSAT, escalation risk) that passed 8/8 pre-set targets on a 25-scenario Arabic benchmark, and a DeepEval harness with LLM judges and simulated personas.</li>
+        <li>Traced a 6–7 s call start-up to a blocking step and designed the fix; ran GKE deployment testing and cut the worker's Python environment from 7.6 GB to 882 MB.</li>
+      </ul>
+      <p class="stack">LiveKit Agents, SIP, Speechmatics, Groq, Gemini, OpenAI, ElevenLabs, PostgreSQL, S3, Docker, GKE, DeepEval</p>
+    </div>
+  </article>
+
+  <article class="case feature">
+    <div class="case-meta">
+      <h3>Arabic retrieval research</h3>
+      <p class="where">BSc thesis with Osman Bashir · 2026 · <a href="https://github.com/Osmanoor/arabic-rag-query-enhancement">public repo</a></p>
+    </div>
+    <div class="case-body">
+      <p>Arabic RAG systems often fail at retrieval, before the LLM ever sees the right passage. We studied whether LLM query expansion fixes this on MIRACL-Arabic: 2,896 human-judged queries over 2.06M passages.</p>
+      <ul>
+        <li>Found that sparse and dense retrievers react in opposite ways to expanded queries, which led to an asymmetric design: expanded query to BM25, original query to the dense retriever, then fuse.</li>
+        <li>Best system reached 0.714 nDCG@10, +54.5% over BM25 and +13.9% over the strongest hybrid without expansion.</li>
+        <li>Benchmarked 10 open LLMs (2B–8B) under one zero-shot protocol. A paper on the finding is in preparation.</li>
+      </ul>
+      <p class="stack">BM25, dense retrieval, hybrid fusion, open LLMs, nDCG evaluation</p>
+    </div>
+  </article>
+
+  <div class="more">
+    <article class="item">
+      <h3>Voice-agent SaaS</h3>
+      <p class="where">Fatoorah.ai · 2025</p>
+      <p>Led the architecture of a multi-tenant voice-agent product: dashboard, embeddable web widget, FastAPI backend and agent worker. Designed the tools framework that lets agents call customers' APIs, and built observability with per-component latency, structured call logs and recordings.</p>
+      <p class="stack">LiveKit, FastAPI, Deepgram, ElevenLabs, Langfuse, S3</p>
+    </article>
+
+    <article class="item">
+      <h3>Invoice extraction with a vision LLM</h3>
+      <p class="where">Fatoorah.ai · 2025</p>
+      <p>A 30-field extractor for Arabic invoices, with an evaluation harness reporting per-field precision, recall and F1. It scored 0.82 F1 against 0.60 for Google Document AI on the same human-labelled test set, at roughly a tenth of the cost.</p>
+      <p class="stack">Gemini, structured outputs, evaluation harness</p>
+    </article>
+
+    <article class="item">
+      <h3>Saudi procurement-law assistant</h3>
+      <p class="where">Freelance, with Osman Bashir · live at <a href="https://muan.sa/">muan.sa</a></p>
+      <p>A bilingual RAG assistant that answers questions on Saudi government-procurement regulations with article-level citations. I built the first version, then co-built the production platform: document search, a Drive library, expert Q&amp;A and a WhatsApp channel.</p>
+      <p class="stack">LangChain, ChromaDB, OpenAI, Flask, PostgreSQL, Redis, Cloud Run</p>
+    </article>
+
+    <article class="item">
+      <h3>Quran recitation-assessment system</h3>
+      <p class="where">Sofof Tech · 2026 · first version</p>
+      <p>Live word-by-word feedback while someone recites: browser audio streams over WebSockets to Arabic speech recognition, and an alignment step tracks each word. A Gemini review pipeline then produces validated, word-indexed error reports. I also built an annotation tool to create ground truth, since no benchmark existed.</p>
+      <p class="stack">WebSockets, streaming STT, FastAPI, Gemini structured outputs, React</p>
+    </article>
+
+    <article class="item">
+      <h3>Multimodal RAG agent</h3>
+      <p class="where">Technical interview project · <a href="https://github.com/mohammed-elhaj/multimodal-RAG">repo</a></p>
+      <p>A vision LLM turns PDF pages into a structured knowledge base, so tables and diagrams aren't lost to plain text extraction. Answers come with the source page image as the citation.</p>
+      <p class="stack">Gemini 2.5 Pro, GPT-4o, ChromaDB, Streamlit</p>
+    </article>
+
+    <article class="item">
+      <h3>Arabic HR assistant</h3>
+      <p class="where">Freelance client</p>
+      <p>A tool-using agent for employees: it answers policy questions from documents, checks vacation balances, files vacation requests and opens support tickets after the user confirms.</p>
+      <p class="stack">Tool calling, RAG, Flask, React</p>
+    </article>
+
+    <article class="item">
+      <h3>Death-certificate extraction</h3>
+      <p class="where">Non-profit client, with Osman Bashir · in production</p>
+      <p>Contributed to a hybrid OCR and LLM pipeline that turns Arabic death certificates into structured data: region detection, OCR, then structured extraction with Gemini.</p>
+      <p class="stack">OpenCV, Tesseract, Google Cloud Vision, Gemini</p>
+    </article>
+
+    <article class="item">
+      <h3>Crypto analysis bot</h3>
+      <p class="where">Client project · <a href="https://github.com/mohammed-elhaj/crypto_analyzer_bot">repo</a></p>
+      <p>A bilingual Telegram bot, co-built for a client: technical indicators, charts, and news and social sentiment summarised with Gemini.</p>
+      <p class="stack">python-telegram-bot, TA-Lib, Gemini, SQLAlchemy, Docker</p>
+    </article>
+
+    <article class="item">
+      <h3>Lip reading for a speech-impaired user</h3>
+      <p class="where">Applied research with Osman Bashir · 2024</p>
+      <p>Worked through four lip-reading architectures, then built few-shot personalisation: embeddings from a visual encoder plus a light classifier, trained on the user's own short clips with video augmentation.</p>
+      <p class="stack">PyTorch, MediaPipe, OpenCV, scikit-learn</p>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li>
+      <time>Oct 2026 – now</time>
+      <div><h3>AI Engineer (contract)</h3><p class="where">US healthcare-AI startup · remote</p><p>Backend APIs and evaluation tooling for a healthcare conversational-AI platform.</p></div>
+    </li>
+    <li>
+      <time>Nov 2025 – Aug 2026</time>
+      <div><h3>AI Engineer, voice lead</h3><p class="where">Sofof Tech · Saudi Arabia, remote</p><p>Led the real-time voice platform and mentored three junior AI engineers: architecture, task breakdown and documentation.</p></div>
+    </li>
+    <li>
+      <time>Jan – Aug 2025</time>
+      <div><h3>AI Engineer</h3><p class="where">Fatoorah.ai · Saudi Arabia, remote</p><p>Led the voice-agent platform and mentored two junior AI engineers; built document-AI and data analysis work for the accounting product.</p></div>
+    </li>
+    <li>
+      <time>2024 – now</time>
+      <div><h3>Freelance AI Engineer</h3><p class="where">With Osman Bashir</p><p>RAG assistants, voice and LLM agents for clients, taken from first version to production.</p></div>
+    </li>
+    <li>
+      <time>2018 – 2026</time>
+      <div><h3>BSc Electrical &amp; Electronic Engineering</h3><p class="where">University of Khartoum</p><p>First Class Honours, CGPA 8.32/10.</p></div>
+    </li>
+  </ol>
+</section>
+
+<!-- RESEARCH + COMMUNITY -->
+<section id="research" class="two">
+  <div>
+    <h2>Research</h2>
+    <p>My research sits where production keeps hurting: Arabic retrieval. The thesis showed that the way you route an expanded query matters as much as the expansion itself, and that small open models (2B–8B) can deliver it. I'm turning it into a paper with Osman Bashir, and I'm interested in multilingual retrieval, evaluation, and fast paths for voice agents.</p>
+  </div>
+  <div>
+    <h2>Teaching and community</h2>
+    <ul class="plain">
+      <li><strong>EEExplore, University of Khartoum.</strong> Designed and taught a 3-session Arabic workshop on real-time voice agents, with an <a href="https://github.com/mohammed-elhaj/eeexplore-voice-ai-workshop">open curriculum</a> that runs on free tiers.</li>
+      <li><strong>Deep Learning IndabaX Sudan 2025.</strong> Co-coordinated the speakers team, leading 10 volunteers to onboard 12+ speakers, and gave a session on RAG and agentic AI.</li>
+      <li><strong>EEESE exhibition.</strong> Ran a train-the-trainer programme: 40 instructors, 20 workshops, 300+ students.</li>
+      <li><strong>UmojaHack Africa.</strong> 2nd in Sudan, 22nd in Africa, in a team of two.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h">What I work with</h2>
+  <dl>
+    <div><dt>Agents and LLMs</dt><dd>OpenAI, Gemini, Groq, open models, LangChain, LangGraph, tool calling, structured outputs</dd></div>
+    <div><dt>RAG and retrieval</dt><dd>BM25 and dense hybrids, score fusion, query expansion, ChromaDB, Annoy, citations</dd></div>
+    <div><dt>Evaluation</dt><dd>DeepEval, LLM judges, scenario benchmarks, precision/recall/F1, nDCG, latency metrics, Langfuse</dd></div>
+    <div><dt>Voice</dt><dd>LiveKit Agents, SIP inbound and outbound, Speechmatics, Deepgram, ElevenLabs, Gemini Live, Silero VAD</dd></div>
+    <div><dt>Channels</dt><dd>Phone, web widgets, WhatsApp Business API, Telegram</dd></div>
+    <div><dt>Production</dt><dd>Python, FastAPI, Flask, PostgreSQL, Redis, Docker, Kubernetes (GKE), Cloud Run, AWS, React, TypeScript</dd></div>
+    <div><dt>Languages</dt><dd>Arabic (native), English (fluent, TOEFL 93)</dd></div>
+  </dl>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <img src="assets/mohammed.jpg" alt="Mohammed Elhaj" width="132" height="132">
+  <div>
+    <h2>Building an agent that needs to speak Arabic and actually do things?</h2>
+    <p>I'm open to full-time roles in Saudi Arabia or remote, and to freelance work. My CV is available on request.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:mohamedelhaj2000@gmail.com">mohamedelhaj2000@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/mohammedelhaj">LinkedIn</a>
+      <a class="btn" href="https://github.com/mohammed-elhaj">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Mohammed Elhaj Sami · <span dir="rtl" lang="ar">أبني وكلاء ذكاء اصطناعي ينجزون المهام بالعربية</span></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
