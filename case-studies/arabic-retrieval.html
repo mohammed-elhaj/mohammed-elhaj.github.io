@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing Arabic retrieval before the LLM sees it · Mohammed Elhaj</title>
+<meta name="description" content="Case study: corpus-grounded query expansion and an asymmetric hybrid retriever for Arabic RAG, +54.5% nDCG@10 over BM25 on MIRACL-Arabic.">
+<meta property="og:title" content="Fixing Arabic retrieval before the LLM sees it">
+<meta property="og:description" content="Corpus-grounded query expansion and an asymmetric hybrid retriever: +54.5% nDCG@10 over BM25 on MIRACL-Arabic.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/case-studies/arabic-retrieval.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/case-studies/arabic-retrieval.html">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/case-studies/arabic-retrieval.html">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/case-studies/arabic-retrieval.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Mohammed Elhaj, home">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    Mohammed Elhaj
+  </a>
+  <nav aria-label="Main">
+    <a href="../#work">Case studies</a>
+    <a href="../#experience">Experience</a>
+    <a href="../ar/case-studies/arabic-retrieval.html" class="lang" lang="ar" hreflang="ar">العربية</a>
+    <a href="../#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+<p class="crumb"><a href="../#work">← All case studies</a></p>
+
+<main id="content">
+
+<section class="cs-hero">
+  <p class="kicker">Case study · Research</p>
+  <h1>Fixing Arabic retrieval before the LLM ever sees it</h1>
+  <p class="lede">Arabic RAG systems often fail at the first step: the right passage is never retrieved, so the LLM has nothing true to work from. For our BSc thesis, Osman Bashir and I asked whether LLM query expansion fixes this. We found that where you send the expanded query matters as much as the expansion itself.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Co-researcher; wrote most of the thesis</dd></div>
+    <div><dt>When</dt><dd>2026, University of Khartoum</dd></div>
+    <div><dt>Team</dt><dd>With Osman Bashir, supervised by Dr. Tahani Abdalla</dd></div>
+    <div><dt>Benchmark</dt><dd>MIRACL-Arabic: 2,896 queries, 2.06M passages</dd></div>
+  </dl>
+</section>
+
+<section class="cs">
+  <h2>The problem: retrieval is the bottleneck</h2>
+  <div class="prose">
+    <p>When a RAG answer is wrong, the LLM usually gets the blame. Our error analysis pointed earlier in the pipeline: 34% of queries failed at the retrieval baseline, and short queries of one to three words were the hardest.</p>
+    <p>LLM query expansion is a known fix in English. Methods like Query2Doc ask a model to write extra text and add it to the query, so the retriever has more to match on. We wanted to know whether that holds for Arabic, and whether small open models can do it.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>The approach: ground the expansion, then route it</h2>
+  <div class="prose">
+    <p><strong>CSQE (Corpus-Grounded Semantic Query Expansion)</strong> grounds the LLM's expansion in the corpus, instead of relying on the model's memory alone.</p>
+    <p>Long expansions caused a second problem, term dilution: the added text drowned out the user's own words in keyword search. Repeating the original query inside the expanded text kept those words weighted.</p>
+    <p>The key finding came next. Sparse and dense retrievers reacted in opposite ways to expanded queries: expansion helped BM25 and hurt the dense retriever. So we stopped sending one query to both, and built an asymmetric hybrid.</p>
+  </div>
+  <figure class="diagram">
+<!-- diagram:csqe-en -->
+<svg class="dg" viewBox="0 0 1040 350" role="img" aria-labelledby="csqe-en-t csqe-en-d" xmlns="http://www.w3.org/2000/svg">
+<title id="csqe-en-t">Asymmetric hybrid: expanded query to BM25, original query to the dense retriever</title>
+<desc id="csqe-en-d">An LLM expands the user&#x27;s query using the corpus. The expanded query goes to BM25, the original query goes to the dense retriever, and the two ranked lists are fused before the top passages reach the LLM.</desc>
+<defs><marker id="csqe-en-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="b" x="230" y="18" width="220" height="60" rx="12"/>
+<text class="bl" x="340.0" y="44" text-anchor="middle">Corpus</text>
+<text class="sl" x="340.0" y="64" text-anchor="middle">2.06M Arabic passages</text>
+<rect class="b" x="20" y="122" width="160" height="64" rx="12"/>
+<text class="bl" x="100.0" y="150" text-anchor="middle">User query</text>
+<text class="sl" x="100.0" y="170" text-anchor="middle">in Arabic</text>
+<rect class="b acc" x="230" y="112" width="220" height="84" rx="12"/>
+<text class="bl" x="340.0" y="141" text-anchor="middle">LLM expansion,</text>
+<text class="bl" x="340.0" y="160" text-anchor="middle">grounded in the corpus</text>
+<text class="sl" x="340.0" y="179" text-anchor="middle">CSQE</text>
+<rect class="b" x="560" y="122" width="170" height="64" rx="12"/>
+<text class="bl" x="645.0" y="150" text-anchor="middle">BM25</text>
+<text class="sl" x="645.0" y="170" text-anchor="middle">sparse, keyword</text>
+<rect class="b" x="560" y="268" width="170" height="64" rx="12"/>
+<text class="bl" x="645.0" y="296" text-anchor="middle">Dense retriever</text>
+<text class="sl" x="645.0" y="316" text-anchor="middle">semantic</text>
+<rect class="b tl" x="775" y="190" width="110" height="76" rx="12"/>
+<text class="bl" x="830.0" y="223" text-anchor="middle">Fuse the</text>
+<text class="bl" x="830.0" y="242" text-anchor="middle">two rankings</text>
+<rect class="b" x="910" y="190" width="120" height="76" rx="12"/>
+<text class="bl" x="970.0" y="224" text-anchor="middle">Top passages</text>
+<text class="sl" x="970.0" y="244" text-anchor="middle">to the LLM</text>
+<path class="e dash" d="M340 78 L340 110" marker-end="url(#csqe-en-ah)"/>
+<text class="el" x="382" y="99" text-anchor="middle">grounding</text>
+<path class="e" d="M180 154 L228 154" marker-end="url(#csqe-en-ah)"/>
+<path class="e" d="M450 154 L558 154" marker-end="url(#csqe-en-ah)"/>
+<text class="el" x="504" y="143" text-anchor="middle">expanded query</text>
+<path class="e" d="M100 186 L100 300 L558 300" marker-end="url(#csqe-en-ah)"/>
+<text class="el" x="330" y="290" text-anchor="middle">original query, unchanged</text>
+<path class="e" d="M730 154 L752 154 L752 214 L773 214" marker-end="url(#csqe-en-ah)"/>
+<path class="e" d="M730 300 L752 300 L752 244 L773 244" marker-end="url(#csqe-en-ah)"/>
+<path class="e" d="M885 228 L908 228" marker-end="url(#csqe-en-ah)"/>
+</svg>
+<!-- /diagram -->
+    <figcaption>The asymmetric hybrid. BM25 gets the expanded query, the dense retriever gets the user's original words, and the two ranked lists are fused.</figcaption>
+  </figure>
+</section>
+
+<section class="cs">
+  <h2>Results</h2>
+  <div class="bars" role="img" aria-label="nDCG@10 on MIRACL-Arabic: BM25 0.4621, our asymmetric hybrid with CSQE 0.7137">
+    <div class="bar"><span>BM25 baseline</span><span class="track"><span class="fill" style="width:46.2%">0.462</span></span></div>
+    <div class="bar best"><span>Asymmetric hybrid + CSQE</span><span class="track"><span class="fill" style="width:71.4%">0.714</span></span></div>
+  </div>
+  <p class="bar-note">nDCG@10 on MIRACL-Arabic (higher is better, maximum 1.0).</p>
+  <div class="results">
+    <div><strong>+54.5%</strong><p>nDCG@10 over BM25 (0.7137 vs 0.4621).</p></div>
+    <div><strong>+13.9%</strong><p>over the strongest hybrid without expansion.</p></div>
+    <div><strong>+43.6%</strong><p>on short queries (1–3 words) over blind query expansion.</p></div>
+  </div>
+  <div class="prose" style="margin-top:24px">
+    <p>We benchmarked 10 open LLMs, from 2B to 8B parameters, under one zero-shot protocol. They reached relative gains comparable to Query2Doc with models about 20 times smaller, on a language Query2Doc was never tested on.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>Along the way</h2>
+  <div class="prose">
+    <ul>
+      <li>Found and documented a batching bug in Falcon-H1.</li>
+      <li>Released a reusable evaluation pipeline in the <a href="https://github.com/Osmanoor/arabic-rag-query-enhancement">public repo</a>.</li>
+      <li>A paper on the finding is in preparation.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>What's next</h2>
+  <div class="prose">
+    <p>The question I want to take further is whether corpus-grounded query enhancement, combined with reliable uncertainty estimates, can improve Arabic RAG while helping a system recognise when its evidence is too weak to answer.</p>
+    <p class="stack">BM25, dense retrieval, hybrid fusion, open LLMs (2B–8B), nDCG evaluation</p>
+  </div>
+  <div class="next">
+    <a href="voice-agents.html"><span>Next case study</span>Arabic voice agents that act during the call</a>
+    <a href="muan.html"><span>Also</span>A procurement-law assistant that cites the article</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Mohammed Elhaj Sami · <a href="../">Home</a> · <a href="mailto:mohamedelhaj2000@gmail.com">mohamedelhaj2000@gmail.com</a></p>
+</footer>
+</body>
+</html>

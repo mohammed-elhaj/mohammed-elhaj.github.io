@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic voice agents that act during the call · Mohammed Elhaj</title>
+<meta name="description" content="Case study: leading real-time Arabic voice-agent platforms. Config-driven multi-tenant agents with SIP telephony, tool calls, post-call analytics and evals.">
+<meta property="og:title" content="Arabic voice agents that act during the call">
+<meta property="og:description" content="A config-driven, multi-tenant Arabic voice agent with telephony, tools, analytics and evals. p50 latency ~2.05 s → ~1.2 s in testing.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/case-studies/voice-agents.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/case-studies/voice-agents.html">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/case-studies/voice-agents.html">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/case-studies/voice-agents.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Mohammed Elhaj, home">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    Mohammed Elhaj
+  </a>
+  <nav aria-label="Main">
+    <a href="../#work">Case studies</a>
+    <a href="../#experience">Experience</a>
+    <a href="../ar/case-studies/voice-agents.html" class="lang" lang="ar" hreflang="ar">العربية</a>
+    <a href="../#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+<p class="crumb"><a href="../#work">← All case studies</a></p>
+
+<main id="content">
+
+<section class="cs-hero">
+  <p class="kicker">Case study · Production</p>
+  <h1>Arabic voice agents that answer the phone and act during the call</h1>
+  <p class="lede">Two Saudi companies needed real-time voice agents that each of their customers could configure, in Arabic, without code changes. I led the voice platform at Fatoorah.ai in 2025 and at Sofof Tech until August 2026, and mentored five junior AI engineers along the way.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>AI Engineer, voice lead</dd></div>
+    <div><dt>When</dt><dd>Fatoorah.ai, Jan–Aug 2025 · Sofof Tech, Nov 2025–Aug 2026</dd></div>
+    <div><dt>Team</dt><dd>Mentored 3 junior engineers at Sofof Tech and 2 at Fatoorah.ai</dd></div>
+    <div><dt>Core stack</dt><dd>LiveKit Agents, SIP, FastAPI, PostgreSQL, GKE</dd></div>
+  </dl>
+</section>
+
+<section class="cs">
+  <h2>The problem</h2>
+  <div class="prose">
+    <p>Sofof Tech's multi-tenant AI agent platform needed a real-time voice agent next to its chat agent. Each company on the platform had to set its own persona, prompt, language, voice, tools and knowledge base, and the agent had to reach callers on Saudi phone numbers as well as on the web.</p>
+    <p>The code and client details are private, so this page describes the work at the level I'm allowed to.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>The architecture</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>One agent, many companies.</strong> I owned the LiveKit voice agent and its dispatch API. Everything a company sets comes from configuration, with no hard-coded company logic.</li>
+      <li><strong>No single point of failure.</strong> Speech-to-text, the LLM and text-to-speech each have a multi-provider fallback chain, and Gemini Live is available as a speech-to-speech option.</li>
+      <li><strong>Real phone calls.</strong> Saudi phone numbers connect over SIP.</li>
+      <li><strong>Agents that do things.</strong> Dynamic API tools let the agent act in the company's own systems during the call.</li>
+    </ul>
+  </div>
+  <figure class="diagram">
+<!-- diagram:voice-en -->
+<svg class="dg" viewBox="0 0 1000 384" role="img" aria-labelledby="voice-en-t voice-en-d" xmlns="http://www.w3.org/2000/svg">
+<title id="voice-en-t">Multi-tenant voice agent architecture</title>
+<desc id="voice-en-d">Calls arrive by phone or web into a LiveKit room. An agent is dispatched per call and loads that company&#x27;s config. Audio flows through speech-to-text, an LLM with tools and knowledge, and text-to-speech, with a speech-to-speech option. The agent acts through the company&#x27;s APIs, and each call is analysed and evaluated afterwards.</desc>
+<defs><marker id="voice-en-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="grp" x="380" y="30" width="410" height="230" rx="8"/>
+<text class="gl" x="585.0" y="52" text-anchor="middle">Voice agent, dispatched per call</text>
+<rect class="b" x="20" y="62" width="150" height="58" rx="12"/>
+<text class="bl" x="95.0" y="88" text-anchor="middle">Phone</text>
+<text class="sl" x="95.0" y="106" text-anchor="middle">Saudi numbers, SIP</text>
+<rect class="b" x="20" y="150" width="150" height="58" rx="12"/>
+<text class="bl" x="95.0" y="176" text-anchor="middle">Web</text>
+<text class="sl" x="95.0" y="194" text-anchor="middle">embeddable widget</text>
+<rect class="b" x="210" y="100" width="130" height="70" rx="12"/>
+<text class="bl" x="275.0" y="132" text-anchor="middle">LiveKit</text>
+<text class="sl" x="275.0" y="150" text-anchor="middle">call room</text>
+<rect class="b" x="400" y="76" width="112" height="64" rx="12"/>
+<text class="bl" x="456.0" y="104" text-anchor="middle">Speech</text>
+<text class="sl" x="456.0" y="124" text-anchor="middle">to text</text>
+<rect class="b acc" x="528" y="76" width="118" height="64" rx="12"/>
+<text class="bl" x="587.0" y="104" text-anchor="middle">LLM</text>
+<text class="sl" x="587.0" y="124" text-anchor="middle">+ tools, knowledge</text>
+<rect class="b" x="662" y="76" width="112" height="64" rx="12"/>
+<text class="bl" x="718.0" y="104" text-anchor="middle">Text</text>
+<text class="sl" x="718.0" y="124" text-anchor="middle">to speech</text>
+<rect class="b tl" x="400" y="188" width="374" height="50" rx="12"/>
+<text class="bl" x="587.0" y="218" text-anchor="middle">Speech-to-speech option (Gemini Live)</text>
+<rect class="b" x="830" y="30" width="150" height="120" rx="12"/>
+<text class="bl" x="905.0" y="70" text-anchor="middle">Per-company config</text>
+<text class="sl" x="905.0" y="90" text-anchor="middle">persona, prompt</text>
+<text class="sl" x="905.0" y="106" text-anchor="middle">language, voice</text>
+<text class="sl" x="905.0" y="122" text-anchor="middle">tools, knowledge</text>
+<rect class="b" x="830" y="180" width="150" height="60" rx="12"/>
+<text class="bl" x="905.0" y="206" text-anchor="middle">Company APIs</text>
+<text class="sl" x="905.0" y="226" text-anchor="middle">called during the call</text>
+<rect class="b" x="380" y="300" width="410" height="64" rx="12"/>
+<text class="bl" x="585.0" y="328" text-anchor="middle">Post-call analytics</text>
+<text class="sl" x="585.0" y="348" text-anchor="middle">topics, sentiment, CSAT, escalation risk</text>
+<rect class="b" x="830" y="300" width="150" height="64" rx="12"/>
+<text class="bl" x="905.0" y="320" text-anchor="middle">Eval harness</text>
+<text class="sl" x="905.0" y="340" text-anchor="middle">LLM judges,</text>
+<text class="sl" x="905.0" y="356" text-anchor="middle">simulated callers</text>
+<path class="e" d="M170 91 L190 91 L190 125 L208 125" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M170 179 L190 179 L190 145 L208 145" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M340 135 L378 135" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M512 108 L526 108" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M646 108 L660 108" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M830 90 L792 90" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M790 210 L828 210" marker-end="url(#voice-en-ah)"/>
+<path class="e" d="M585 260 L585 298" marker-end="url(#voice-en-ah)"/>
+<text class="el" x="660" y="284" text-anchor="middle">recording, transcript</text>
+<path class="e" d="M828 332 L792 332" marker-end="url(#voice-en-ah)"/>
+<text class="sl" x="587" y="166" text-anchor="middle">each stage has a multi-provider fallback chain</text>
+</svg>
+<!-- /diagram -->
+    <figcaption>Simplified view of the platform. Each call gets its own agent, which loads that company's settings and can call its APIs.</figcaption>
+  </figure>
+</section>
+
+<section class="cs">
+  <h2>Making it fast</h2>
+  <div class="prose">
+    <p>On a phone call, every pause is noticed. Calls were taking 6–7 seconds to start. I traced that to one blocking step, about 40% of initialisation, and designed the fix.</p>
+    <p>I also set up a performance charter for the team. Under it, p50 response latency dropped from about 2.05 s to about 1.2 s in testing.</p>
+    <p>For deployment, I led testing on Kubernetes (GKE), found the root cause of concurrency failures, and cut the worker's Python environment from 7.6 GB to 882 MB.</p>
+  </div>
+  <div class="results">
+    <div><strong>~2.05 s → ~1.2 s</strong><p>p50 response latency, measured in testing.</p></div>
+    <div><strong>8 / 8</strong><p>pre-set targets passed by post-call analytics on a 25-scenario Arabic benchmark.</p></div>
+    <div><strong>7.6 GB → 882 MB</strong><p>worker environment size after the GKE work.</p></div>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>Measuring it</h2>
+  <div class="prose">
+    <p>After each call, analytics extract topics, sentiment, customer satisfaction and escalation risk. I set the targets before building, then checked against them: all 8 passed on a 25-scenario Arabic benchmark.</p>
+    <p>For the agent itself, I built a DeepEval harness with LLM judges and simulated caller personas.</p>
+    <p class="stack">LiveKit Agents, SIP, Speechmatics, Groq, Gemini, OpenAI, ElevenLabs, PostgreSQL, S3, Docker, GKE, DeepEval</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>Before that: a voice-agent product at Fatoorah.ai</h2>
+  <div class="prose">
+    <p>At Fatoorah.ai I led the architecture of a multi-tenant voice-agent product: a dashboard, an embeddable web widget, a FastAPI backend and the agent worker. I designed the tools framework that lets agents call customers' APIs, and built observability with per-component latency, structured call logs and recordings.</p>
+    <p class="stack">LiveKit, FastAPI, Deepgram, ElevenLabs, Langfuse, S3</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>What was hard</h2>
+  <div class="prose">
+    <p>Saudi dialect. Supporting it in speech recognition and synthesis was the hardest part of the work, and it's a big reason I now care so much about evaluation and dialect robustness.</p>
+    <p>Want to build the basics yourself? I teach them in my <a href="https://github.com/mohammed-elhaj/eeexplore-voice-ai-workshop">open Arabic workshop on real-time voice agents</a>, which runs on free tiers.</p>
+  </div>
+  <div class="next">
+    <a href="muan.html"><span>Next case study</span>A procurement-law assistant that cites the article</a>
+    <a href="arabic-retrieval.html"><span>Also</span>Fixing Arabic retrieval before the LLM sees it</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Mohammed Elhaj Sami · <a href="../">Home</a> · <a href="mailto:mohamedelhaj2000@gmail.com">mohamedelhaj2000@gmail.com</a></p>
+</footer>
+</body>
+</html>

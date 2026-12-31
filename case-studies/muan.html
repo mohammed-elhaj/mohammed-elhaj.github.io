@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A procurement-law assistant that cites the article · Mohammed Elhaj</title>
+<meta name="description" content="Case study: a bilingual RAG assistant for Saudi government procurement that answers with article-level citations, now part of muan.sa.">
+<meta property="og:title" content="A procurement-law assistant that cites the article">
+<meta property="og:description" content="A bilingual RAG assistant for Saudi government procurement, where each answer names the regulation it rests on.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/case-studies/muan.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/case-studies/muan.html">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/case-studies/muan.html">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/case-studies/muan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Mohammed Elhaj, home">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    Mohammed Elhaj
+  </a>
+  <nav aria-label="Main">
+    <a href="../#work">Case studies</a>
+    <a href="../#experience">Experience</a>
+    <a href="../ar/case-studies/muan.html" class="lang" lang="ar" hreflang="ar">العربية</a>
+    <a href="../#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+<p class="crumb"><a href="../#work">← All case studies</a></p>
+
+<main id="content">
+
+<section class="cs-hero">
+  <p class="kicker">Case study · Product</p>
+  <h1>A procurement-law assistant where every answer cites the article</h1>
+  <p class="lede">People who work on Saudi government tenders need answers they can check. Osman Bashir and I built a bilingual RAG assistant that answers questions on the procurement regulations and names the article each answer rests on. It's live at <a href="https://muan.sa/">muan.sa</a>.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Built the first version, then co-built the production platform</dd></div>
+    <div><dt>Type</dt><dd>Freelance client project</dd></div>
+    <div><dt>Team</dt><dd>With Osman Bashir</dd></div>
+    <div><dt>Core stack</dt><dd>LangChain, ChromaDB, OpenAI, Flask, Cloud Run</dd></div>
+  </dl>
+</section>
+
+<section class="cs">
+  <h2>The problem</h2>
+  <div class="prose">
+    <p>In procurement, an answer is only useful if you can check it against the law. A chatbot that sounds confident isn't enough: procurement staff and suppliers need to see which regulation an answer comes from before they act on it.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>How it works</h2>
+  <div class="prose">
+    <p>I built the first version as a retrieval-augmented assistant over the official procurement regulations. For each question it retrieves the matching passages, and the LLM writes an answer that cites the article it rests on, in Arabic or English.</p>
+  </div>
+  <figure class="diagram">
+<!-- diagram:muan-en -->
+<svg class="dg" viewBox="0 0 1000 280" role="img" aria-labelledby="muan-en-t muan-en-d" xmlns="http://www.w3.org/2000/svg">
+<title id="muan-en-t">Procurement-law assistant: answers that cite the article</title>
+<desc id="muan-en-d">The official regulations are indexed. For each question the matching passages are retrieved, and the LLM writes an answer that names the article, so the reader can check it against the law.</desc>
+<defs><marker id="muan-en-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="b" x="20" y="30" width="180" height="72" rx="12"/>
+<text class="bl" x="110.0" y="62" text-anchor="middle">Official procurement</text>
+<text class="sl" x="110.0" y="82" text-anchor="middle">laws and regulations</text>
+<rect class="b" x="240" y="30" width="170" height="72" rx="12"/>
+<text class="bl" x="325.0" y="62" text-anchor="middle">Search index</text>
+<text class="sl" x="325.0" y="82" text-anchor="middle">ChromaDB</text>
+<rect class="b" x="20" y="178" width="180" height="72" rx="12"/>
+<text class="bl" x="110.0" y="210" text-anchor="middle">Question</text>
+<text class="sl" x="110.0" y="230" text-anchor="middle">on the web or WhatsApp</text>
+<rect class="b" x="240" y="178" width="170" height="72" rx="12"/>
+<text class="bl" x="325.0" y="210" text-anchor="middle">Retrieve the</text>
+<text class="sl" x="325.0" y="230" text-anchor="middle">matching passages</text>
+<rect class="b" x="450" y="178" width="170" height="72" rx="12"/>
+<text class="bl" x="535.0" y="210" text-anchor="middle">LLM writes</text>
+<text class="sl" x="535.0" y="230" text-anchor="middle">the answer</text>
+<rect class="b acc" x="660" y="170" width="170" height="88" rx="12"/>
+<text class="bl" x="745.0" y="202" text-anchor="middle">Answer</text>
+<text class="sl" x="745.0" y="222" text-anchor="middle">with the article</text>
+<text class="sl" x="745.0" y="238" text-anchor="middle">it rests on</text>
+<rect class="b" x="870" y="178" width="110" height="72" rx="12"/>
+<text class="bl" x="925.0" y="210" text-anchor="middle">Reader</text>
+<text class="sl" x="925.0" y="230" text-anchor="middle">checks the law</text>
+<path class="e" d="M200 66 L238 66" marker-end="url(#muan-en-ah)"/>
+<path class="e" d="M325 102 L325 176" marker-end="url(#muan-en-ah)"/>
+<path class="e" d="M200 214 L238 214" marker-end="url(#muan-en-ah)"/>
+<path class="e" d="M410 214 L448 214" marker-end="url(#muan-en-ah)"/>
+<path class="e" d="M620 214 L658 214" marker-end="url(#muan-en-ah)"/>
+<path class="e" d="M830 214 L868 214" marker-end="url(#muan-en-ah)"/>
+</svg>
+<!-- /diagram -->
+    <figcaption>The core loop: every answer carries its article, so the reader can open the source and check.</figcaption>
+  </figure>
+  <p class="callout">The design choice that mattered most: an answer without a citation isn't finished. Article-level citations turn the assistant from something you have to trust into something you can verify.</p>
+</section>
+
+<section class="cs">
+  <h2>From first version to platform</h2>
+  <div class="prose">
+    <p>With Osman Bashir, I then co-built the production platform around the assistant:</p>
+    <ul>
+      <li>Document search across the regulations.</li>
+      <li>A Drive library of source documents.</li>
+      <li>Expert Q&amp;A for questions that need a person.</li>
+      <li>A WhatsApp channel, so people can ask where they already are.</li>
+    </ul>
+    <p>muan.sa has grown since, with more tools for tenders. This page covers the assistant and the platform pieces I worked on.</p>
+    <p class="stack">LangChain, ChromaDB, OpenAI, Flask, PostgreSQL, Redis, Cloud Run</p>
+  </div>
+  <div class="next">
+    <a href="arabic-retrieval.html"><span>Next case study</span>Fixing Arabic retrieval before the LLM sees it</a>
+    <a href="voice-agents.html"><span>Also</span>Arabic voice agents that act during the call</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Mohammed Elhaj Sami · <a href="../">Home</a> · <a href="mailto:mohamedelhaj2000@gmail.com">mohamedelhaj2000@gmail.com</a></p>
+</footer>
+</body>
+</html>

@@ -7,8 +7,19 @@
 <meta name="description" content="Mohammed Elhaj builds AI agents that take action: real-time Arabic voice agents, RAG systems and evals, shipped to production.">
 <meta property="og:title" content="Mohammed Elhaj — AI Engineer">
 <meta property="og:description" content="AI agents that listen, look things up and get things done. Arabic-first, shipped to production.">
-<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/mohammed.jpg">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammed Elhaj, AI Engineer: Arabic voice agents, RAG and evals">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/">
+<link rel="alternate" hreflang="x-default" href="https://mohammed-elhaj.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +35,10 @@
     Mohammed Elhaj
   </a>
   <nav aria-label="Main">
-    <a href="#work">Work</a>
+    <a href="#work">Case studies</a>
     <a href="#experience">Experience</a>
     <a href="#research">Research</a>
+    <a href="ar/" class="lang" lang="ar" hreflang="ar">العربية</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </nav>
 </header>
@@ -107,47 +119,32 @@
   <h2>Selected work</h2>
   <p class="section-lede">Most of my production work is for employers and clients, so their code stays private. I describe it here at the level I'm allowed to, and link the public repos.</p>
 
-  <article class="case feature">
-    <div class="case-meta">
-      <h3>Agentic voice platform</h3>
-      <p class="where">Sofof Tech, Saudi Arabia (remote) · 2025–2026 · voice lead</p>
-    </div>
-    <div class="case-body">
-      <p>A multi-tenant AI agent platform needed a real-time voice agent next to its chat agent. Each company had to configure its own agent (persona, prompt, language, voice, tools, knowledge base) without code changes.</p>
-      <ul>
-        <li>Owned the LiveKit voice agent and its dispatch API: config-driven per tenant, with no hard-coded company logic.</li>
-        <li>Built multi-provider fallback chains for STT, LLM and TTS, plus Gemini Live as a speech-to-speech option.</li>
-        <li>Connected Saudi phone numbers over SIP, and built dynamic API tools that let the agent act during calls.</li>
-        <li>Built post-call analytics (topics, sentiment, CSAT, escalation risk) that passed 8/8 pre-set targets on a 25-scenario Arabic benchmark, and a DeepEval harness with LLM judges and simulated personas.</li>
-        <li>Traced a 6–7 s call start-up to a blocking step and designed the fix; ran GKE deployment testing and cut the worker's Python environment from 7.6 GB to 882 MB.</li>
-      </ul>
-      <p class="stack">LiveKit Agents, SIP, Speechmatics, Groq, Gemini, OpenAI, ElevenLabs, PostgreSQL, S3, Docker, GKE, DeepEval</p>
-    </div>
-  </article>
+  <div class="cards">
+    <a class="card" href="case-studies/arabic-retrieval.html">
+      <span class="kicker">Research · 2026</span>
+      <h3>Fixing Arabic retrieval before the LLM sees it</h3>
+      <p>My BSc thesis with Osman Bashir: corpus-grounded query expansion and an asymmetric hybrid retriever, tested on MIRACL-Arabic.</p>
+      <p class="metric">+54.5% <small>nDCG@10 over BM25, across 2.06M passages</small></p>
+      <span class="go">Read the case study →</span>
+    </a>
+    <a class="card" href="case-studies/voice-agents.html">
+      <span class="kicker">Production · 2025–2026</span>
+      <h3>Arabic voice agents that act during the call</h3>
+      <p>Leading voice platforms at Sofof Tech and Fatoorah.ai: one config-driven agent for every company, with telephony, tools, analytics and evals.</p>
+      <p class="metric">~2.05 s → ~1.2 s <small>p50 response latency, measured in testing</small></p>
+      <span class="go">Read the case study →</span>
+    </a>
+    <a class="card" href="case-studies/muan.html">
+      <span class="kicker">Product · live at muan.sa</span>
+      <h3>A procurement-law assistant that cites the article</h3>
+      <p>A RAG assistant for Saudi government procurement, where each answer names the regulation it rests on. Built with Osman Bashir.</p>
+      <p class="metric">Article-level citations <small>so every answer can be checked against the law</small></p>
+      <span class="go">Read the case study →</span>
+    </a>
+  </div>
 
-  <article class="case feature">
-    <div class="case-meta">
-      <h3>Arabic retrieval research</h3>
-      <p class="where">BSc thesis with Osman Bashir · 2026 · <a href="https://github.com/Osmanoor/arabic-rag-query-enhancement">public repo</a></p>
-    </div>
-    <div class="case-body">
-      <p>Arabic RAG systems often fail at retrieval, before the LLM ever sees the right passage. We studied whether LLM query expansion fixes this on MIRACL-Arabic: 2,896 human-judged queries over 2.06M passages.</p>
-      <ul>
-        <li>Found that sparse and dense retrievers react in opposite ways to expanded queries, which led to an asymmetric design: expanded query to BM25, original query to the dense retriever, then fuse.</li>
-        <li>Best system reached 0.714 nDCG@10, +54.5% over BM25 and +13.9% over the strongest hybrid without expansion.</li>
-        <li>Benchmarked 10 open LLMs (2B–8B) under one zero-shot protocol. A paper on the finding is in preparation.</li>
-      </ul>
-      <p class="stack">BM25, dense retrieval, hybrid fusion, open LLMs, nDCG evaluation</p>
-    </div>
-  </article>
-
+  <h3 class="more-h">More projects</h3>
   <div class="more">
-    <article class="item">
-      <h3>Voice-agent SaaS</h3>
-      <p class="where">Fatoorah.ai · 2025</p>
-      <p>Led the architecture of a multi-tenant voice-agent product: dashboard, embeddable web widget, FastAPI backend and agent worker. Designed the tools framework that lets agents call customers' APIs, and built observability with per-component latency, structured call logs and recordings.</p>
-      <p class="stack">LiveKit, FastAPI, Deepgram, ElevenLabs, Langfuse, S3</p>
-    </article>
 
     <article class="item">
       <h3>Invoice extraction with a vision LLM</h3>
@@ -156,12 +153,6 @@
       <p class="stack">Gemini, structured outputs, evaluation harness</p>
     </article>
 
-    <article class="item">
-      <h3>Saudi procurement-law assistant</h3>
-      <p class="where">Freelance, with Osman Bashir · live at <a href="https://muan.sa/">muan.sa</a></p>
-      <p>A bilingual RAG assistant that answers questions on Saudi government-procurement regulations with article-level citations. I built the first version, then co-built the production platform: document search, a Drive library, expert Q&amp;A and a WhatsApp channel.</p>
-      <p class="stack">LangChain, ChromaDB, OpenAI, Flask, PostgreSQL, Redis, Cloud Run</p>
-    </article>
 
     <article class="item">
       <h3>Quran recitation-assessment system</h3>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إصلاح الاسترجاع العربي قبل أن يصل إلى النموذج اللغوي · محمد الحاج</title>
+<meta name="description" content="دراسة حالة: توسيع للسؤال مرتكز على المدوّنة ونظام استرجاع هجين غير متماثل لأنظمة RAG العربية، بتحسّن 54.5% في nDCG@10 مقارنة بـ BM25 على MIRACL-Arabic.">
+<meta property="og:title" content="إصلاح الاسترجاع العربي قبل أن يصل إلى النموذج اللغوي">
+<meta property="og:description" content="توسيع للسؤال مرتكز على المدوّنة ونظام استرجاع هجين غير متماثل: تحسّن 54.5% في nDCG@10 مقارنة بـ BM25.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/ar/case-studies/arabic-retrieval.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/ar/case-studies/arabic-retrieval.html">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/case-studies/arabic-retrieval.html">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/case-studies/arabic-retrieval.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="محمد الحاج، الصفحة الرئيسية">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    محمد الحاج
+  </a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="../#work">دراسات الحالة</a>
+    <a href="../#experience">الخبرات</a>
+    <a href="../../case-studies/arabic-retrieval.html" class="lang" lang="en" hreflang="en">English</a>
+    <a href="../#contact" class="nav-cta">تواصل</a>
+  </nav>
+</header>
+<p class="crumb"><a href="../#work">→ كل دراسات الحالة</a></p>
+
+<main id="content">
+
+<section class="cs-hero">
+  <p class="kicker">دراسة حالة · بحث</p>
+  <h1>إصلاح الاسترجاع العربي قبل أن يصل السؤال إلى النموذج اللغوي</h1>
+  <p class="lede">كثيراً ما تفشل أنظمة RAG العربية في الخطوة الأولى: لا يُسترجع المقطع الصحيح، فلا يجد النموذج اللغوي ما يبني عليه إجابة صحيحة. في مشروع تخرّجنا، سألتُ أنا وعثمان بشير: هل يحلّ توسيع السؤال بالنماذج اللغوية هذه المشكلة؟ ووجدنا أن الجهة التي يُرسَل إليها السؤال الموسَّع لا تقل أهمية عن التوسيع نفسه.</p>
+  <dl class="facts">
+    <div><dt>دوري</dt><dd>باحث مشارك، وكتبتُ معظم الأطروحة</dd></div>
+    <div><dt>متى</dt><dd>2026، جامعة الخرطوم</dd></div>
+    <div><dt>الفريق</dt><dd>مع عثمان بشير، بإشراف د. تهاني عبدالله</dd></div>
+    <div><dt>معيار التقييم</dt><dd>MIRACL-Arabic: ‏2,896 سؤالاً و2.06 مليون مقطع</dd></div>
+  </dl>
+</section>
+
+<section class="cs">
+  <h2>المشكلة: الاسترجاع هو عنق الزجاجة</h2>
+  <div class="prose">
+    <p>حين تخطئ إجابة نظام RAG، يُلام النموذج اللغوي عادةً. لكن تحليلنا للأخطاء أشار إلى مرحلة أسبق: فشل 34% من الأسئلة في الاسترجاع الأساسي، وكانت الأسئلة القصيرة من كلمة إلى ثلاث كلمات هي الأصعب.</p>
+    <p>توسيع السؤال بالنماذج اللغوية حلّ معروف في الإنجليزية. فطرق مثل Query2Doc تطلب من النموذج كتابة نص إضافي يُلحق بالسؤال، ليجد المسترجع ما يطابقه. أردنا أن نعرف هل يصحّ ذلك في العربية، وهل تستطيع النماذج المفتوحة الصغيرة أداءه.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>المنهج: تأصيل التوسيع، ثم توجيهه</h2>
+  <div class="prose">
+    <p><strong>CSQE (التوسيع الدلالي للسؤال المرتكز على المدوّنة)</strong> يربط توسيع النموذج اللغوي بنصوص المدوّنة نفسها، بدلاً من الاعتماد على ذاكرة النموذج وحدها.</p>
+    <p>وظهرت مشكلة ثانية مع التوسيعات الطويلة، وهي تخفيف وزن الكلمات: إذ يطغى النص المضاف على كلمات المستخدم في البحث النصي. وقد حافظ تكرار السؤال الأصلي داخل النص الموسَّع على وزن تلك الكلمات.</p>
+    <p>ثم جاءت النتيجة الأهم. فقد تفاعل المسترجعان النصّي والكثيف مع الأسئلة الموسَّعة بطريقتين متعاكستين: التوسيع حسّن أداء BM25 وأضرّ بالمسترجع الكثيف. لذلك توقفنا عن إرسال سؤال واحد إلى الاثنين، وبنينا نظاماً هجيناً غير متماثل.</p>
+  </div>
+  <figure class="diagram">
+<!-- diagram:csqe-ar -->
+<svg class="dg" viewBox="0 0 1040 350" role="img" aria-labelledby="csqe-ar-t csqe-ar-d" xmlns="http://www.w3.org/2000/svg" direction="rtl">
+<title id="csqe-ar-t">التصميم غير المتماثل: السؤال الموسَّع إلى BM25 والأصلي إلى المسترجع الكثيف</title>
+<desc id="csqe-ar-d">يوسّع نموذج لغوي السؤال اعتماداً على المدوّنة، ثم يذهب السؤال الموسَّع إلى BM25 والسؤال الأصلي إلى المسترجع الكثيف، ويُدمج الترتيبان قبل إرسال أفضل المقاطع إلى النموذج.</desc>
+<defs><marker id="csqe-ar-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="b" x="590" y="18" width="220" height="60" rx="12"/>
+<text class="bl" x="700.0" y="44" text-anchor="middle">المدوّنة</text>
+<text class="sl" x="700.0" y="64" text-anchor="middle">2.06 مليون مقطع</text>
+<rect class="b" x="860" y="122" width="160" height="64" rx="12"/>
+<text class="bl" x="940.0" y="150" text-anchor="middle">سؤال المستخدم</text>
+<text class="sl" x="940.0" y="170" text-anchor="middle">بالعربية</text>
+<rect class="b acc" x="590" y="112" width="220" height="84" rx="12"/>
+<text class="bl" x="700.0" y="141" text-anchor="middle">توسيع بنموذج لغوي</text>
+<text class="bl" x="700.0" y="160" text-anchor="middle">مرتكز على المدوّنة</text>
+<text class="sl" x="700.0" y="179" text-anchor="middle">CSQE</text>
+<rect class="b" x="310" y="122" width="170" height="64" rx="12"/>
+<text class="bl" x="395.0" y="150" text-anchor="middle">BM25</text>
+<text class="sl" x="395.0" y="170" text-anchor="middle">استرجاع نصّي</text>
+<rect class="b" x="310" y="268" width="170" height="64" rx="12"/>
+<text class="bl" x="395.0" y="296" text-anchor="middle">مسترجع كثيف</text>
+<text class="sl" x="395.0" y="316" text-anchor="middle">تشابه دلالي</text>
+<rect class="b tl" x="155" y="190" width="110" height="76" rx="12"/>
+<text class="bl" x="210.0" y="223" text-anchor="middle">دمج</text>
+<text class="bl" x="210.0" y="242" text-anchor="middle">الترتيبين</text>
+<rect class="b" x="10" y="190" width="120" height="76" rx="12"/>
+<text class="bl" x="70.0" y="224" text-anchor="middle">أفضل المقاطع</text>
+<text class="sl" x="70.0" y="244" text-anchor="middle">إلى النموذج اللغوي</text>
+<path class="e dash" d="M700 78 L700 110" marker-end="url(#csqe-ar-ah)"/>
+<text class="el" x="658" y="99" text-anchor="middle">تأصيل</text>
+<path class="e" d="M860 154 L812 154" marker-end="url(#csqe-ar-ah)"/>
+<path class="e" d="M590 154 L482 154" marker-end="url(#csqe-ar-ah)"/>
+<text class="el" x="536" y="143" text-anchor="middle">السؤال الموسَّع</text>
+<path class="e" d="M940 186 L940 300 L482 300" marker-end="url(#csqe-ar-ah)"/>
+<text class="el" x="710" y="290" text-anchor="middle">السؤال الأصلي كما هو</text>
+<path class="e" d="M310 154 L288 154 L288 214 L267 214" marker-end="url(#csqe-ar-ah)"/>
+<path class="e" d="M310 300 L288 300 L288 244 L267 244" marker-end="url(#csqe-ar-ah)"/>
+<path class="e" d="M155 228 L132 228" marker-end="url(#csqe-ar-ah)"/>
+</svg>
+<!-- /diagram -->
+    <figcaption>النظام الهجين غير المتماثل: يتلقى BM25 السؤال الموسَّع، ويتلقى المسترجع الكثيف كلمات المستخدم الأصلية، ثم يُدمج الترتيبان.</figcaption>
+  </figure>
+</section>
+
+<section class="cs">
+  <h2>النتائج</h2>
+  <div class="bars" role="img" aria-label="nDCG@10 على MIRACL-Arabic: ‏BM25 ‏0.4621، والنظام الهجين غير المتماثل مع CSQE ‏0.7137">
+    <div class="bar"><span>خط الأساس BM25</span><span class="track"><span class="fill ltr" style="width:46.2%">0.462</span></span></div>
+    <div class="bar best"><span>الهجين غير المتماثل مع CSQE</span><span class="track"><span class="fill ltr" style="width:71.4%">0.714</span></span></div>
+  </div>
+  <p class="bar-note">مقياس nDCG@10 على MIRACL-Arabic (الأعلى أفضل، والحد الأقصى 1.0).</p>
+  <div class="results">
+    <div><strong class="ltr">+54.5%</strong><p>في nDCG@10 مقارنة بـ BM25 ‏(0.7137 مقابل 0.4621).</p></div>
+    <div><strong class="ltr">+13.9%</strong><p>مقارنة بأقوى نظام هجين دون توسيع.</p></div>
+    <div><strong class="ltr">+43.6%</strong><p>على الأسئلة القصيرة (1–3 كلمات) مقارنة بالتوسيع غير المرتكز على المدوّنة.</p></div>
+  </div>
+  <div class="prose" style="margin-top:24px">
+    <p>قارنّا 10 نماذج لغوية مفتوحة، من 2 إلى 8 مليارات معامل، وفق بروتوكول واحد دون أمثلة. وحققت مكاسب نسبية تضاهي Query2Doc بنماذج أصغر بنحو 20 مرة، وعلى لغة لم يُختبر عليها Query2Doc من قبل.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>على الطريق</h2>
+  <div class="prose">
+    <ul>
+      <li>اكتشفتُ خطأً في معالجة الدفعات في نموذج Falcon-H1 ووثّقته.</li>
+      <li>نشرنا منظومة تقييم قابلة لإعادة الاستخدام في <a href="https://github.com/Osmanoor/arabic-rag-query-enhancement">المستودع العام</a>.</li>
+      <li>نعمل على ورقة علمية عن هذه النتيجة.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>الخطوة التالية</h2>
+  <div class="prose">
+    <p>السؤال الذي أريد التعمق فيه: هل يمكن لتوسيع السؤال المرتكز على المدوّنة، مقروناً بتقديرات موثوقة لعدم اليقين، أن يحسّن أنظمة RAG العربية ويساعد النظام على أن يعرف متى تكون أدلته أضعف من أن يجيب؟</p>
+    <p class="stack">BM25، الاسترجاع الكثيف، الدمج الهجين، نماذج مفتوحة (2–8 مليار معامل)، تقييم nDCG</p>
+  </div>
+  <div class="next">
+    <a href="voice-agents.html"><span>دراسة الحالة التالية</span>وكلاء صوتيون عرب ينفّذون المهام أثناء المكالمة</a>
+    <a href="muan.html"><span>وأيضاً</span>مساعد لأنظمة المشتريات يستشهد بالمادة النظامية</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 محمد الحاج سامي · <a href="../">الرئيسية</a> · <a href="mailto:mohamedelhaj2000@gmail.com" class="ltr">mohamedelhaj2000@gmail.com</a></p>
+</footer>
+</body>
+</html>

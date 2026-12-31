@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وكلاء صوتيون عرب ينفّذون المهام أثناء المكالمة · محمد الحاج</title>
+<meta name="description" content="دراسة حالة: قيادة منصات الوكلاء الصوتيين العرب في الوقت الفعلي. وكيل متعدد الشركات يُضبط بالإعدادات، مع الاتصال الهاتفي عبر SIP واستدعاء الأدوات وتحليلات ما بعد المكالمة والتقييم.">
+<meta property="og:title" content="وكلاء صوتيون عرب ينفّذون المهام أثناء المكالمة">
+<meta property="og:description" content="وكيل صوتي عربي متعدد الشركات مع الاتصال الهاتفي والأدوات والتحليلات والتقييم. الزمن الوسيط للاستجابة من 2.05 إلى 1.2 ثانية في الاختبارات.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/ar/case-studies/voice-agents.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/ar/case-studies/voice-agents.html">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/case-studies/voice-agents.html">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/case-studies/voice-agents.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="محمد الحاج، الصفحة الرئيسية">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    محمد الحاج
+  </a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="../#work">دراسات الحالة</a>
+    <a href="../#experience">الخبرات</a>
+    <a href="../../case-studies/voice-agents.html" class="lang" lang="en" hreflang="en">English</a>
+    <a href="../#contact" class="nav-cta">تواصل</a>
+  </nav>
+</header>
+<p class="crumb"><a href="../#work">→ كل دراسات الحالة</a></p>
+
+<main id="content">
+
+<section class="cs-hero">
+  <p class="kicker">دراسة حالة · إنتاج</p>
+  <h1>وكلاء صوتيون عرب يردّون على الهاتف وينفّذون المهام أثناء المكالمة</h1>
+  <p class="lede">احتاجت شركتان سعوديتان إلى وكلاء صوتيين يعملون في الوقت الفعلي ويتحدثون العربية، يستطيع كل عميل لديهما ضبطهم دون تعديل الشيفرة. قدتُ المنصة الصوتية في <span class="ltr">Fatoorah.ai</span> عام 2025، ثم في <span class="ltr">Sofof Tech</span> حتى أغسطس 2026، ووجّهتُ خمسة مهندسين مبتدئين خلال ذلك.</p>
+  <dl class="facts">
+    <div><dt>دوري</dt><dd>مهندس ذكاء اصطناعي، قائد المنصة الصوتية</dd></div>
+    <div><dt>متى</dt><dd><span class="ltr">Fatoorah.ai</span>: يناير–أغسطس 2025 · <span class="ltr">Sofof Tech</span>: نوفمبر 2025–أغسطس 2026</dd></div>
+    <div><dt>الفريق</dt><dd>وجّهتُ 3 مهندسين في <span class="ltr">Sofof Tech</span> و2 في <span class="ltr">Fatoorah.ai</span></dd></div>
+    <div><dt>التقنيات الأساسية</dt><dd class="ltr">LiveKit Agents, SIP, FastAPI, PostgreSQL, GKE</dd></div>
+  </dl>
+</section>
+
+<section class="cs">
+  <h2>المشكلة</h2>
+  <div class="prose">
+    <p>احتاجت منصة الوكلاء الذكية متعددة الشركات في <span class="ltr">Sofof Tech</span> إلى وكيل صوتي في الوقت الفعلي إلى جانب وكيل المحادثة النصية. وكان على كل شركة في المنصة أن تحدد شخصية الوكيل وتعليماته ولغته وصوته وأدواته وقاعدة معرفته، وأن يصل الوكيل إلى المتصلين عبر أرقام هواتف سعودية وعبر الويب.</p>
+    <p>الشيفرة وتفاصيل العملاء خاصة، لذلك تصف هذه الصفحة العمل بالقدر المسموح لي به.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>البنية</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>وكيل واحد لشركات كثيرة.</strong> كنتُ مسؤولاً عن وكيل LiveKit الصوتي وواجهة استدعائه. كل ما تضبطه الشركة يأتي من الإعدادات، دون أي منطق خاص بشركة مكتوب في الشيفرة.</li>
+      <li><strong>لا نقطة فشل واحدة.</strong> لكل من تحويل الكلام إلى نص، والنموذج اللغوي، وتحويل النص إلى كلام سلسلة بدائل من عدة مزوّدين، مع خيار كلام إلى كلام عبر Gemini Live.</li>
+      <li><strong>مكالمات هاتفية حقيقية.</strong> تتصل أرقام الهواتف السعودية عبر SIP.</li>
+      <li><strong>وكلاء ينجزون المهام.</strong> أدوات ديناميكية تتيح للوكيل تنفيذ إجراءات في أنظمة الشركة نفسها أثناء المكالمة.</li>
+    </ul>
+  </div>
+  <figure class="diagram">
+<!-- diagram:voice-ar -->
+<svg class="dg" viewBox="0 0 1000 384" role="img" aria-labelledby="voice-ar-t voice-ar-d" xmlns="http://www.w3.org/2000/svg" direction="rtl">
+<title id="voice-ar-t">بنية منصة الوكيل الصوتي متعددة الشركات</title>
+<desc id="voice-ar-d">تصل المكالمات من الهاتف أو الويب إلى غرفة LiveKit، ويُستدعى وكيل لكل مكالمة يحمّل إعدادات الشركة، ويمر الصوت بتحويل الكلام إلى نص ثم النموذج اللغوي ثم تحويل النص إلى كلام، مع خيار كلام إلى كلام. ينفّذ الوكيل إجراءات عبر أنظمة الشركة، وبعد المكالمة تُحلَّل وتُقيَّم.</desc>
+<defs><marker id="voice-ar-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="grp" x="210" y="30" width="410" height="230" rx="8"/>
+<text class="gl" x="415.0" y="52" text-anchor="middle">وكيل صوتي يُستدعى لكل مكالمة</text>
+<rect class="b" x="830" y="62" width="150" height="58" rx="12"/>
+<text class="bl" x="905.0" y="88" text-anchor="middle">الهاتف</text>
+<text class="sl" x="905.0" y="106" text-anchor="middle">أرقام سعودية عبر SIP</text>
+<rect class="b" x="830" y="150" width="150" height="58" rx="12"/>
+<text class="bl" x="905.0" y="176" text-anchor="middle">الويب</text>
+<text class="sl" x="905.0" y="194" text-anchor="middle">ودجت قابلة للتضمين</text>
+<rect class="b" x="660" y="100" width="130" height="70" rx="12"/>
+<text class="bl" x="725.0" y="132" text-anchor="middle">LiveKit</text>
+<text class="sl" x="725.0" y="150" text-anchor="middle">غرفة المكالمة</text>
+<rect class="b" x="488" y="76" width="112" height="64" rx="12"/>
+<text class="bl" x="544.0" y="104" text-anchor="middle">تحويل الكلام</text>
+<text class="sl" x="544.0" y="124" text-anchor="middle">إلى نص</text>
+<rect class="b acc" x="354" y="76" width="118" height="64" rx="12"/>
+<text class="bl" x="413.0" y="104" text-anchor="middle">نموذج لغوي</text>
+<text class="sl" x="413.0" y="124" text-anchor="middle">+ أدوات ومعرفة</text>
+<rect class="b" x="226" y="76" width="112" height="64" rx="12"/>
+<text class="bl" x="282.0" y="104" text-anchor="middle">تحويل النص</text>
+<text class="sl" x="282.0" y="124" text-anchor="middle">إلى كلام</text>
+<rect class="b tl" x="226" y="188" width="374" height="50" rx="12"/>
+<text class="bl" x="413.0" y="218" text-anchor="middle">خيار كلام إلى كلام (Gemini Live)</text>
+<rect class="b" x="20" y="30" width="150" height="120" rx="12"/>
+<text class="bl" x="95.0" y="70" text-anchor="middle">إعدادات كل شركة</text>
+<text class="sl" x="95.0" y="90" text-anchor="middle">الشخصية، التعليمات</text>
+<text class="sl" x="95.0" y="106" text-anchor="middle">اللغة، الصوت</text>
+<text class="sl" x="95.0" y="122" text-anchor="middle">الأدوات، قاعدة المعرفة</text>
+<rect class="b" x="20" y="180" width="150" height="60" rx="12"/>
+<text class="bl" x="95.0" y="206" text-anchor="middle">أنظمة الشركة</text>
+<text class="sl" x="95.0" y="226" text-anchor="middle">تُستدعى أثناء المكالمة</text>
+<rect class="b" x="210" y="300" width="410" height="64" rx="12"/>
+<text class="bl" x="415.0" y="328" text-anchor="middle">تحليلات بعد المكالمة</text>
+<text class="sl" x="415.0" y="348" text-anchor="middle">المواضيع، المشاعر، الرضا، خطر التصعيد</text>
+<rect class="b" x="20" y="300" width="150" height="64" rx="12"/>
+<text class="bl" x="95.0" y="320" text-anchor="middle">منظومة التقييم</text>
+<text class="sl" x="95.0" y="340" text-anchor="middle">محكّمون آليون</text>
+<text class="sl" x="95.0" y="356" text-anchor="middle">ومتصلون مُحاكَون</text>
+<path class="e" d="M830 91 L810 91 L810 125 L792 125" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M830 179 L810 179 L810 145 L792 145" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M660 135 L622 135" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M488 108 L474 108" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M354 108 L340 108" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M170 90 L208 90" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M210 210 L172 210" marker-end="url(#voice-ar-ah)"/>
+<path class="e" d="M415 260 L415 298" marker-end="url(#voice-ar-ah)"/>
+<text class="el" x="340" y="284" text-anchor="middle">التسجيل والنص</text>
+<path class="e" d="M172 332 L208 332" marker-end="url(#voice-ar-ah)"/>
+<text class="sl" x="413" y="166" text-anchor="middle">لكل مرحلة سلسلة بدائل من عدّة مزوّدين</text>
+</svg>
+<!-- /diagram -->
+    <figcaption>صورة مبسّطة للمنصة. لكل مكالمة وكيلها الخاص، يحمّل إعدادات الشركة ويستطيع استدعاء أنظمتها.</figcaption>
+  </figure>
+</section>
+
+<section class="cs">
+  <h2>تسريع الاستجابة</h2>
+  <div class="prose">
+    <p>في المكالمة الهاتفية، يُلاحظ كل توقف. كانت المكالمات تستغرق من 6 إلى 7 ثوانٍ لتبدأ، فتتبّعتُ السبب حتى خطوة واحدة تعطّل التشغيل، تمثل نحو 40% من وقت التهيئة، وصمّمتُ الحل.</p>
+    <p>ووضعتُ ميثاقاً للأداء للفريق، انخفض في ظله الزمن الوسيط للاستجابة (p50) من نحو 2.05 ثانية إلى نحو 1.2 ثانية في الاختبارات.</p>
+    <p>وعند النشر، قدتُ الاختبارات على Kubernetes ‏(GKE)، ووجدتُ السبب الجذري لأعطال التزامن، وقلّصتُ بيئة Python الخاصة بالوكيل من 7.6 جيجابايت إلى 882 ميجابايت.</p>
+  </div>
+  <div class="results">
+    <div><strong>من 2.05 إلى 1.2 ث</strong><p>الزمن الوسيط للاستجابة، كما قيس في الاختبارات.</p></div>
+    <div><strong>8 من 8</strong><p>أهداف محددة مسبقاً حققتها تحليلات ما بعد المكالمة على معيار عربي من 25 سيناريو.</p></div>
+    <div><strong>من 7.6 جيجا إلى 882 ميجا</strong><p>حجم بيئة الوكيل بعد العمل على GKE.</p></div>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>القياس</h2>
+  <div class="prose">
+    <p>بعد كل مكالمة، تستخرج التحليلات المواضيع، والانطباع، ورضا العميل، وخطر التصعيد. حددتُ الأهداف قبل البناء ثم قِستُ عليها: تحققت الأهداف الثمانية كلها على معيار عربي من 25 سيناريو.</p>
+    <p>ولتقييم الوكيل نفسه، بنيتُ منظومة بـ DeepEval تستخدم محكّمين من النماذج اللغوية ومتصلين مُحاكَين بشخصيات مختلفة.</p>
+    <p class="stack">LiveKit Agents، SIP، Speechmatics، Groq، Gemini، OpenAI، ElevenLabs، PostgreSQL، S3، Docker، GKE، DeepEval</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>قبل ذلك: منتج وكلاء صوتيين في <span class="ltr">Fatoorah.ai</span></h2>
+  <div class="prose">
+    <p>في <span class="ltr">Fatoorah.ai</span> قدتُ تصميم منتج وكلاء صوتيين متعدد الشركات: لوحة تحكم، وودجت ويب قابلة للتضمين، وخادم خلفي بـ FastAPI، ووكيل التشغيل. وصمّمتُ إطار الأدوات الذي يتيح للوكلاء استدعاء أنظمة العملاء، وبنيتُ أدوات المراقبة: زمن الاستجابة لكل مكوّن، وسجلات مكالمات مهيكلة، وتسجيلات.</p>
+    <p class="stack">LiveKit، FastAPI، Deepgram، ElevenLabs، Langfuse، S3</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>ما كان صعباً</h2>
+  <div class="prose">
+    <p>اللهجة السعودية. كان دعمها في التعرّف على الكلام وتوليده أصعب ما في العمل، وهو سبب كبير لاهتمامي اليوم بالتقييم وبمتانة الأنظمة أمام اللهجات.</p>
+    <p>تريد أن تبني الأساسيات بنفسك؟ أشرحها في <a href="https://github.com/mohammed-elhaj/eeexplore-voice-ai-workshop">ورشتي العربية المفتوحة عن الوكلاء الصوتيين في الوقت الفعلي</a>، وتعمل على الخطط المجانية.</p>
+  </div>
+  <div class="next">
+    <a href="muan.html"><span>دراسة الحالة التالية</span>مساعد لأنظمة المشتريات يستشهد بالمادة النظامية</a>
+    <a href="arabic-retrieval.html"><span>وأيضاً</span>إصلاح الاسترجاع العربي قبل أن يصل إلى النموذج اللغوي</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 محمد الحاج سامي · <a href="../">الرئيسية</a> · <a href="mailto:mohamedelhaj2000@gmail.com" class="ltr">mohamedelhaj2000@gmail.com</a></p>
+</footer>
+</body>
+</html>
