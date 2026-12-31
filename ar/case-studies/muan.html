@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد لأنظمة المشتريات يستشهد بالمادة النظامية · محمد الحاج</title>
+<meta name="description" content="دراسة حالة: مساعد RAG ثنائي اللغة للمشتريات الحكومية السعودية يجيب مع الاستشهاد بالمادة النظامية، وهو اليوم جزء من muan.sa.">
+<meta property="og:title" content="مساعد لأنظمة المشتريات يستشهد بالمادة النظامية">
+<meta property="og:description" content="مساعد RAG ثنائي اللغة للمشتريات الحكومية السعودية، كل إجابة فيه تذكر المادة التي تستند إليها.">
+<meta property="og:image" content="https://mohammed-elhaj.github.io/assets/og-image-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mohammed-elhaj.github.io/ar/case-studies/muan.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohammed-elhaj.github.io/ar/case-studies/muan.html">
+<link rel="alternate" hreflang="en" href="https://mohammed-elhaj.github.io/case-studies/muan.html">
+<link rel="alternate" hreflang="ar" href="https://mohammed-elhaj.github.io/ar/case-studies/muan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D4AFF'/%3E%3Cg fill='white'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="محمد الحاج، الصفحة الرئيسية">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    محمد الحاج
+  </a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="../#work">دراسات الحالة</a>
+    <a href="../#experience">الخبرات</a>
+    <a href="../../case-studies/muan.html" class="lang" lang="en" hreflang="en">English</a>
+    <a href="../#contact" class="nav-cta">تواصل</a>
+  </nav>
+</header>
+<p class="crumb"><a href="../#work">→ كل دراسات الحالة</a></p>
+
+<main id="content">
+
+<section class="cs-hero">
+  <p class="kicker">دراسة حالة · منتج</p>
+  <h1>مساعد لأنظمة المشتريات، كل إجابة فيه تستشهد بالمادة النظامية</h1>
+  <p class="lede">من يعمل على المنافسات الحكومية السعودية يحتاج إجابات يستطيع التحقق منها. بنيتُ مع عثمان بشير مساعداً ثنائي اللغة قائماً على RAG، يجيب عن أسئلة أنظمة المشتريات ويذكر المادة التي تستند إليها كل إجابة. ويعمل اليوم على <a href="https://muan.sa/">muan.sa</a>.</p>
+  <dl class="facts">
+    <div><dt>دوري</dt><dd>بنيتُ النسخة الأولى، ثم شاركتُ في بناء المنصة الإنتاجية</dd></div>
+    <div><dt>النوع</dt><dd>مشروع لعميل، عمل مستقل</dd></div>
+    <div><dt>الفريق</dt><dd>مع عثمان بشير</dd></div>
+    <div><dt>التقنيات الأساسية</dt><dd class="ltr">LangChain, ChromaDB, OpenAI, Flask, Cloud Run</dd></div>
+  </dl>
+</section>
+
+<section class="cs">
+  <h2>المشكلة</h2>
+  <div class="prose">
+    <p>في المشتريات، لا تفيد الإجابة إلا إذا أمكن التحقق منها في النظام. فلا يكفي بوت يبدو واثقاً: يحتاج موظفو المشتريات والموردون إلى معرفة النظام الذي جاءت منه الإجابة قبل أن يعملوا بها.</p>
+  </div>
+</section>
+
+<section class="cs">
+  <h2>كيف يعمل</h2>
+  <div class="prose">
+    <p>بنيتُ النسخة الأولى مساعداً قائماً على الاسترجاع المعزّز فوق أنظمة المشتريات الرسمية. لكل سؤال يسترجع النصوص المتعلقة به، ثم يكتب النموذج اللغوي إجابة تستشهد بالمادة التي تستند إليها، بالعربية أو الإنجليزية.</p>
+  </div>
+  <figure class="diagram">
+<!-- diagram:muan-ar -->
+<svg class="dg" viewBox="0 0 1000 280" role="img" aria-labelledby="muan-ar-t muan-ar-d" xmlns="http://www.w3.org/2000/svg" direction="rtl">
+<title id="muan-ar-t">مساعد أنظمة المشتريات: إجابات مع الاستشهاد بالمادة</title>
+<desc id="muan-ar-d">تُفهرس الأنظمة الرسمية، ويُسترجع النص المتعلق بالسؤال، ثم يكتب النموذج الإجابة مع ذكر المادة ليتحقق القارئ منها.</desc>
+<defs><marker id="muan-ar-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="b" x="800" y="30" width="180" height="72" rx="12"/>
+<text class="bl" x="890.0" y="62" text-anchor="middle">الأنظمة واللوائح</text>
+<text class="sl" x="890.0" y="82" text-anchor="middle">الرسمية للمشتريات</text>
+<rect class="b" x="590" y="30" width="170" height="72" rx="12"/>
+<text class="bl" x="675.0" y="62" text-anchor="middle">فهرس بحث</text>
+<text class="sl" x="675.0" y="82" text-anchor="middle">ChromaDB</text>
+<rect class="b" x="800" y="178" width="180" height="72" rx="12"/>
+<text class="bl" x="890.0" y="210" text-anchor="middle">سؤال</text>
+<text class="sl" x="890.0" y="230" text-anchor="middle">من الموقع أو واتساب</text>
+<rect class="b" x="590" y="178" width="170" height="72" rx="12"/>
+<text class="bl" x="675.0" y="210" text-anchor="middle">استرجاع النصوص</text>
+<text class="sl" x="675.0" y="230" text-anchor="middle">ذات الصلة</text>
+<rect class="b" x="380" y="178" width="170" height="72" rx="12"/>
+<text class="bl" x="465.0" y="210" text-anchor="middle">نموذج لغوي</text>
+<text class="sl" x="465.0" y="230" text-anchor="middle">يكتب الإجابة</text>
+<rect class="b acc" x="170" y="170" width="170" height="88" rx="12"/>
+<text class="bl" x="255.0" y="202" text-anchor="middle">إجابة</text>
+<text class="sl" x="255.0" y="222" text-anchor="middle">مع المادة النظامية</text>
+<text class="sl" x="255.0" y="238" text-anchor="middle">التي تستند إليها</text>
+<rect class="b" x="20" y="178" width="110" height="72" rx="12"/>
+<text class="bl" x="75.0" y="210" text-anchor="middle">يتحقق</text>
+<text class="sl" x="75.0" y="230" text-anchor="middle">القارئ من النص</text>
+<path class="e" d="M800 66 L762 66" marker-end="url(#muan-ar-ah)"/>
+<path class="e" d="M675 102 L675 176" marker-end="url(#muan-ar-ah)"/>
+<path class="e" d="M800 214 L762 214" marker-end="url(#muan-ar-ah)"/>
+<path class="e" d="M590 214 L552 214" marker-end="url(#muan-ar-ah)"/>
+<path class="e" d="M380 214 L342 214" marker-end="url(#muan-ar-ah)"/>
+<path class="e" d="M170 214 L132 214" marker-end="url(#muan-ar-ah)"/>
+</svg>
+<!-- /diagram -->
+    <figcaption>الحلقة الأساسية: كل إجابة تحمل مادتها، ليفتح القارئ المصدر ويتحقق.</figcaption>
+  </figure>
+  <p class="callout">أهم قرار في التصميم: الإجابة دون استشهاد ليست إجابة مكتملة. فالاستشهاد بالمادة يحوّل المساعد من شيء عليك أن تثق به إلى شيء تستطيع التحقق منه.</p>
+</section>
+
+<section class="cs">
+  <h2>من النسخة الأولى إلى المنصة</h2>
+  <div class="prose">
+    <p>ثم شاركتُ مع عثمان بشير في بناء المنصة الإنتاجية حول المساعد:</p>
+    <ul>
+      <li>بحث في نصوص الأنظمة واللوائح.</li>
+      <li>مكتبة مستندات المصادر على Drive.</li>
+      <li>أسئلة وأجوبة مع خبراء للأسئلة التي تحتاج إلى إنسان.</li>
+      <li>قناة واتساب، ليسأل الناس حيث هم أصلاً.</li>
+    </ul>
+    <p>توسّعت منصة muan.sa منذ ذلك الحين بأدوات أخرى للمنافسات. وتغطي هذه الصفحة المساعد وأجزاء المنصة التي عملتُ عليها.</p>
+    <p class="stack">LangChain، ChromaDB، OpenAI، Flask، PostgreSQL، Redis، Cloud Run</p>
+  </div>
+  <div class="next">
+    <a href="arabic-retrieval.html"><span>دراسة الحالة التالية</span>إصلاح الاسترجاع العربي قبل أن يصل إلى النموذج اللغوي</a>
+    <a href="voice-agents.html"><span>وأيضاً</span>وكلاء صوتيون عرب ينفّذون المهام أثناء المكالمة</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 محمد الحاج سامي · <a href="../">الرئيسية</a> · <a href="mailto:mohamedelhaj2000@gmail.com" class="ltr">mohamedelhaj2000@gmail.com</a></p>
+</footer>
+</body>
+</html>
